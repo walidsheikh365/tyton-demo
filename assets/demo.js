@@ -11,6 +11,7 @@
   document.addEventListener("click", function (e) {
     var el = e.target.closest && e.target.closest("a, button, input[type=submit]");
     if (!el) return;
+    if (el.hasAttribute("popovertarget")) return;
     var go = el.getAttribute("data-go");
     if (go) { e.preventDefault(); location.href = go; return; }
     if (el.tagName === "A" && !el.hasAttribute("data-off")) return;
