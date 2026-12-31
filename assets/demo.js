@@ -17,7 +17,7 @@
     if (el.tagName === "A" && !el.hasAttribute("data-off")) return;
     e.preventDefault();
     if (el.form && el.form.hasAttribute("data-get") && el.type === "submit") { follow(el.form); return; }
-    toast(el.getAttribute("data-off") === "early" ? "The made-up data doesn't go back any further." : el.tagName === "A" && el.getAttribute("data-off") !== "app" ? "This page isn't in the preview. Try another." : "This works in the real app. Nothing is saved in the preview.");
+    toast(el.getAttribute("data-off") === "early" ? "The data doesn't go back any further." : el.tagName === "A" && el.getAttribute("data-off") !== "app" ? "The preview only has a sample of records. Try another." : "This works in the real app. Nothing is saved in the preview.");
   }, true);
   // Forms that only choose what to look at lead to the page that was saved for that choice.
   function follow(form) {
